@@ -50,7 +50,10 @@ public static class MessageFormatLocalizerExtensions
     /// <exception cref="ArgumentNullException"><paramref name="localizer" /> is <see langword="null" />.</exception>
     public static void UseMessageFormat(this ILocalizer localizer, JeffijoeMessageFormatter? messageFormatter = null)
     {
-        ArgumentNullException.ThrowIfNull(localizer);
+        if (localizer is null)
+        {
+            throw new ArgumentNullException(nameof(localizer));
+        }
 
         localizer.MessageFormatter = new IcuMessageFormatter(messageFormatter ?? new JeffijoeMessageFormatter());
     }

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- A .NET Framework WPF application as most of them are: net481, and the language version .NET
+         Framework projects default to. C# 7.3 has no nullable context, so Nullable stays off, and no
+         ImplicitUsings, which .NET Framework projects do not get by default. This is what proves the
+         generated keys compile under C# 7.3 and the buildTransitive wiring works on .NET Framework. -->
+    <TargetFramework>net481</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+    <!-- CI overrides this with the version it just packed. -->
+    <ResXLocalizationVersion Condition="'$(ResXLocalizationVersion)' == ''">2.1.0</ResXLocalizationVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- THE reference under test: the net481 assemblies of WPF and Core, the source generator and the
+         MSBuild wiring must all arrive through this single PackageReference. -->
+    <PackageReference Include="ResXLocalization.WPF" Version="$(ResXLocalizationVersion)" />
+  </ItemGroup>
+
+</Project>

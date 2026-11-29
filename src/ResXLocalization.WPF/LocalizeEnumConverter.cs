@@ -61,7 +61,7 @@ public sealed class LocalizeEnumConverter : IMultiValueConverter
         {
             this.ThrowIfShared();
 
-            string?[] names = string.IsNullOrEmpty(value)
+            string?[] names = value is null or ""
                 ? []
                 :
                 [

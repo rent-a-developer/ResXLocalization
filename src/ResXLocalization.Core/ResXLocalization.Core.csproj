@@ -2,8 +2,11 @@
 
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <!-- net8.0 (LTS) keeps the library usable for the large installed base; net10.0 is current. -->
-    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <!-- netstandard2.0 for .NET Standard libraries, net481 for .NET Framework applications (an explicit
+         build saves them the .NET Standard facades), net8.0 (LTS) for the large installed base, and
+         net10.0 as current. The BCL types netstandard2.0 and net481 lack are internal polyfills under
+         Polyfills/, compiled only for those targets. -->
+    <TargetFrameworks>$(ShippedLibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>

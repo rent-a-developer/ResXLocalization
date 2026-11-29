@@ -15,6 +15,11 @@ only place the most fragile parts of the packaging are exercised end to end:
 - the source generator shipped as `analyzers/dotnet/cs`,
 - the transitive `ResXLocalization.Core` package,
 - the `net8.0` target of the multi-targeted packages,
+- the `net481` target of the WPF and Core packages (`NetFrameworkWpfConsumer`): an SDK-style .NET Framework
+  WPF application with `<LangVersion>7.3</LangVersion>`, no `Nullable` and no `ImplicitUsings`, written in
+  C# 7.3 throughout. It proves that the `buildTransitive` wiring is imported on .NET Framework, that the
+  generated keys compile under C# 7.3 - no `#nullable`, a braced namespace, explicitly typed `new` - and that
+  `{l:Localize}` on a generated key shows the localized text and re-resolves it on a culture switch,
 - the satellite-assembly flow of a real consumer,
 - the opt-in `ResXLocalization.MessageFormat` package with its `MessageFormat` dependency
   (`MessageFormatConsumer`): ICU plural patterns with a named argument from a compiled binding, in
@@ -51,6 +56,7 @@ dotnet run --project tests/package-consumption/MessageFormatConsumer/MessageForm
 dotnet run --project tests/package-consumption/WpfConsumer/WpfConsumer.csproj -c Release            # Windows only
 dotnet run --project tests/package-consumption/WpfDerivedNamespaceConsumer/WpfDerivedNamespaceConsumer.csproj -c Release   # Windows only
 dotnet run --project tests/package-consumption/CombinedConsumer/CombinedConsumer.csproj -c Release # Windows only
+dotnet run --project tests/package-consumption/NetFrameworkWpfConsumer/NetFrameworkWpfConsumer.csproj -c Release   # Windows only
 ```
 
 After re-packing, delete `tests/package-consumption/.packages` so NuGet picks up the new build of

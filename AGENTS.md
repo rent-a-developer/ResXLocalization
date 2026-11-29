@@ -42,9 +42,9 @@ supports neither).
 | `src/ResXLocalization.Avalonia` | The Avalonia markup extensions and converter, plus the packaged generator and resx wiring |
 | `src/ResXLocalization.WPF` | The same for WPF. Windows-only, no Native AOT |
 | `samples/` | Two runnable showcases, one per UI framework. Excluded from coverage |
-| `tests/` | Five suites: Core and `tests/ResXLocalization.MessageFormat.Tests` (both on both frameworks), the generator, and one sample-test suite per UI framework |
+| `tests/` | Five suites: Core and `tests/ResXLocalization.MessageFormat.Tests` (both on `net8.0` and `net10.0`, and on Windows on `net481` too), the generator, and one sample-test suite per UI framework |
 | `benchmarks/` | Three BenchmarkDotNet suites - Core with MessageFormat, Avalonia headless, WPF - each against the code an application writes without the library, and `Shared/`, compiled into all three. Not test projects; CI runs them and gates on allocations |
-| `tests/package-consumption/` | Package-only consumers. The repository's `Directory.Build.*` deliberately does **not** apply there |
+| `tests/package-consumption/` | Package-only consumers, among them `NetFrameworkWpfConsumer`, a `net481` WPF application on C# 7.3. The repository's `Directory.Build.*` deliberately does **not** apply there |
 | `build/` | The shared resx and packaging targets, and the DocFX configuration |
 | `scripts/` | Every check and workflow, as PowerShell 7 |
 
@@ -151,26 +151,6 @@ equivalent is analyzer release tracking in `AnalyzerReleases.*.md`.
 **Never bump a version, and never date a changelog section.** The version in the repository-root
 `Directory.Build.props`, the release date, promoting `Unshipped` to `Shipped`, and the tag are the
 maintainer's, at release time.
-
-## Pending maintainer tasks for the release after 2.0.0
-
-The package validation is set up for the 2.0.0 release: its baseline is 1.1.0, and
-`ResXLocalization.MessageFormat`, which has no 1.1.0 version, is excluded from the baseline. When the
-maintainer prepares the next release after 2.0.0 - a `<Version>` bump, a dated changelog section, or a
-question about releasing - remind them of these steps, as part of `CONTRIBUTING.md`'s release step 3. Do
-not do them yourself; they are the maintainer's, like the version.
-
-1. Set `PackageValidationBaselineVersion` in `src/Directory.Build.props` to `2.0.0`.
-2. In the same file, remove `AND '$(_ConventionProjectName)' != 'ResXLocalization.MessageFormat'` from the
-   condition of the `PropertyGroup` that sets `PackageValidationBaselineVersion`, and remove the comment
-   about `ResXLocalization.MessageFormat` in it. Keep the group and the property: the condition becomes
-   `'$(_IsShippingPackage)' == 'true'`, so the MessageFormat package is validated against 2.0.0 like the
-   others.
-3. Delete `CompatibilitySuppressions.xml` in `src/ResXLocalization.Core`, `src/ResXLocalization.Avalonia`
-   and `src/ResXLocalization.WPF`: they accept breaks against the 1.1.0 baseline only. Then run
-   `dotnet pack ResXLocalization.slnx -c Release` once to confirm that package validation passes without
-   them.
-4. Remove this section from `AGENTS.md`.
 
 ## Commits and branches
 

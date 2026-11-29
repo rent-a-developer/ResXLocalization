@@ -50,7 +50,10 @@ public sealed class MessageArguments : IEnumerable<MessageArgument>
     /// <exception cref="ArgumentException">A key is an empty string.</exception>
     public static MessageArguments FromDictionary(IReadOnlyDictionary<string, object?> arguments)
     {
-        ArgumentNullException.ThrowIfNull(arguments);
+        if (arguments is null)
+        {
+            throw new ArgumentNullException(nameof(arguments));
+        }
         return Create(
             [.. arguments.Select((entry, index) => new MessageArgument(index, entry.Key, entry.Value))],
             nameof(arguments)
@@ -87,7 +90,10 @@ public sealed class MessageArguments : IEnumerable<MessageArgument>
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] T
     >(T source)
     {
-        ArgumentNullException.ThrowIfNull(source);
+        if (source is null)
+        {
+            throw new ArgumentNullException(nameof(source));
+        }
         return Create(
             [
                 .. typeof(T)
@@ -114,7 +120,10 @@ public sealed class MessageArguments : IEnumerable<MessageArgument>
     /// </exception>
     public static MessageArguments FromTuples(params (string? Name, object? Value)[] arguments)
     {
-        ArgumentNullException.ThrowIfNull(arguments);
+        if (arguments is null)
+        {
+            throw new ArgumentNullException(nameof(arguments));
+        }
         return Create(
             [.. arguments.Select((argument, index) => new MessageArgument(index, argument.Name, argument.Value))],
             nameof(arguments)
@@ -135,7 +144,10 @@ public sealed class MessageArguments : IEnumerable<MessageArgument>
     /// <exception cref="ArgumentNullException"><paramref name="values" /> is <see langword="null" />.</exception>
     public static MessageArguments FromValues(params object?[] values)
     {
-        ArgumentNullException.ThrowIfNull(values);
+        if (values is null)
+        {
+            throw new ArgumentNullException(nameof(values));
+        }
         return new([.. values.Select((value, index) => new MessageArgument(index, null, value))]);
     }
 
@@ -165,7 +177,10 @@ public sealed class MessageArguments : IEnumerable<MessageArgument>
     /// </exception>
     internal static MessageArguments FromArguments(params MessageArgument[] arguments)
     {
-        ArgumentNullException.ThrowIfNull(arguments);
+        if (arguments is null)
+        {
+            throw new ArgumentNullException(nameof(arguments));
+        }
         return Create([.. arguments], nameof(arguments));
     }
 

@@ -16,8 +16,14 @@ public sealed class CultureChangedEventArgs : EventArgs
     /// </exception>
     public CultureChangedEventArgs(CultureInfo oldCulture, CultureInfo newCulture)
     {
-        ArgumentNullException.ThrowIfNull(oldCulture);
-        ArgumentNullException.ThrowIfNull(newCulture);
+        if (oldCulture is null)
+        {
+            throw new ArgumentNullException(nameof(oldCulture));
+        }
+        if (newCulture is null)
+        {
+            throw new ArgumentNullException(nameof(newCulture));
+        }
 
         this.OldCulture = oldCulture;
         this.NewCulture = newCulture;

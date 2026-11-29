@@ -194,7 +194,8 @@ jobs:
         run: dotnet build ${{ env.SOLUTION_FILTER_NON_WINDOWS }} --configuration ${{ env.CONFIGURATION }} --no-restore /p:ContinuousIntegrationBuild=true
 
       # The solution filter is the source of truth for the cross-platform project set. dotnet test
-      # discovers its test projects and runs every target framework automatically.
+      # discovers its test projects and runs every target framework automatically: net8.0 and net10.0,
+      # and on the Windows leg net481 as well for the Core and MessageFormat suites.
       #
       # VSTestResultsDirectory rather than --results-directory: MSBuild expands it per project, so each
       # project and each target framework writes into its own folder. With one shared directory the
@@ -683,6 +684,13 @@ jobs:
         if: runner.os == 'Windows'
         working-directory: ${{ env.CONSUMER_DIRECTORY }}
         run: dotnet run --project CombinedConsumer/CombinedConsumer.csproj --configuration ${{ env.CONFIGURATION }} -p:ResXLocalizationVersion=${{ needs.package-and-docs.outputs.version }}
+
+      # A net481 WPF application on C# 7.3: the packages' .NET Framework targets, the buildTransitive
+      # wiring on .NET Framework, and generated keys that compile under C# 7.3.
+      - name: Run .NET Framework WPF package consumer (net8.0 SDK)
+        if: runner.os == 'Windows'
+        working-directory: ${{ env.CONSUMER_DIRECTORY }}
+        run: dotnet run --project NetFrameworkWpfConsumer/NetFrameworkWpfConsumer.csproj --configuration ${{ env.CONFIGURATION }} -p:ResXLocalizationVersion=${{ needs.package-and-docs.outputs.version }}
 
       # The pin is a CI-only file. Removing it keeps a reused workspace from carrying an 8.0 SDK
       # selection into whatever runs there next.

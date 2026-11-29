@@ -2,8 +2,10 @@
 
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <!-- The same frameworks as ResXLocalization supports; MessageFormat ships both without further dependencies. -->
-    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <!-- The same frameworks as ResXLocalization.Core. MessageFormat 8.0.0 ships net8.0 and net10.0 without
+         further dependencies, and netstandard2.0, where it brings System.Memory; the net481 build resolves
+         that netstandard2.0 asset. -->
+    <TargetFrameworks>$(ShippedLibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>

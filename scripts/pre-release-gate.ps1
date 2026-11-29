@@ -366,7 +366,8 @@ Invoke-Step "Build ($Configuration)" {
 
 # --- Tests --------------------------------------------------------------------------------------------
 # One command, because the solution is the source of truth for the project set: `dotnet test` discovers its
-# test projects and runs every target framework, so the Core suite runs on net8.0 and net10.0 here.
+# test projects and runs every target framework, so the Core and MessageFormat suites run on net8.0 and
+# net10.0 here, and on Windows on net481 as well.
 # --no-build and the configuration are both required - without them `dotnet test` silently rebuilds in
 # Debug and tests that instead of the Release build above.
 
@@ -558,7 +559,7 @@ function Invoke-PackageConsumers
         if (-not $onWindows)
         {
             Write-Output ''
-            Write-Output 'NOT RUN: WpfConsumer, WpfDerivedNamespaceConsumer and CombinedConsumer. They need Windows.'
+            Write-Output 'NOT RUN: WpfConsumer, WpfDerivedNamespaceConsumer, CombinedConsumer and NetFrameworkWpfConsumer. They need Windows.'
         }
     }
     finally
@@ -570,11 +571,13 @@ function Invoke-PackageConsumers
 
 # The WPF consumers target one framework each. WpfDerivedNamespaceConsumer derives its RootNamespace from
 # its project name; see the comment "WPF's temporary markup-compile pass" in
-# build/ResXLocalization.Resx.targets.
+# build/ResXLocalization.Resx.targets. NetFrameworkWpfConsumer is a net481 application on C# 7.3, the
+# package's .NET Framework target and the language version the generated keys have to compile under.
 $wpfConsumers = @(
     @{ Name = 'WpfConsumer'; Arguments = @() }
     @{ Name = 'WpfDerivedNamespaceConsumer'; Arguments = @() }
     @{ Name = 'CombinedConsumer'; Arguments = @() }
+    @{ Name = 'NetFrameworkWpfConsumer'; Arguments = @() }
 )
 
 Invoke-Step 'Package consumers' {

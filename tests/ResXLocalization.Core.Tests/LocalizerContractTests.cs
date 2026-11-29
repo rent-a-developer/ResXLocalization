@@ -109,7 +109,7 @@ public class LocalizerContractTests
                 .Select(method =>
                     $"Get({string.Join(", ", method.GetParameters().Select(parameter => parameter.ParameterType.Name))})"
                 )
-                .Order(StringComparer.Ordinal)
+                .OrderBy(static x => x, StringComparer.Ordinal)
                 .Should()
                 .Equal(expected);
             methods

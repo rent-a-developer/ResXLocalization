@@ -102,10 +102,8 @@ hold in that pass too.
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(_IsShippingPackage)' == 'true' AND '$(_ConventionProjectName)' != 'ResXLocalization.MessageFormat'">
-    <!-- ResXLocalization.MessageFormat has no published baseline yet, so it is validated without one.
-         Drop this exclusion at the first release after it is published. -->
-    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
+  <PropertyGroup Condition="'$(_IsShippingPackage)' == 'true'">
+    <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(_IsShippingPackage)' == 'true'">

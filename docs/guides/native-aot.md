@@ -14,6 +14,10 @@ trimmer reports IL2091 at that call.
 **`ResXLocalization.WPF` is out of scope.** WPF is Windows-only and does not support Native AOT; that
 is a WPF limitation, not one of this library.
 
+**.NET 8 and later only.** Native AOT and trimming exist on .NET 8 and later, and that is where this page
+applies. The `netstandard2.0` and `net481` builds of Core and MessageFormat are never trimmed; see
+[.NET Framework and .NET Standard](net-framework.md).
+
 ## What you have to declare
 
 One property, and it is the one that matters:

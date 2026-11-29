@@ -266,6 +266,12 @@ dotnet_diagnostic.CA1031.severity = none
 # CA1062: Validate arguments of public methods
 dotnet_diagnostic.CA1062.severity = none
 
+# CA1510: Use ArgumentNullException.ThrowIfNull
+# The shipped libraries also target netstandard2.0 and net481, which have no ThrowIfNull, so argument
+# checks are written out as `if (x is null) { throw new ArgumentNullException(nameof(x)); }` on every
+# target - one form, with no polyfill and no #if. This rule asks for ThrowIfNull wherever it exists.
+dotnet_diagnostic.CA1510.severity = none
+
 # CA1515: Consider making public types internal
 # This is a library; its types are public because consumers use them.
 dotnet_diagnostic.CA1515.severity = none
@@ -358,6 +364,21 @@ dotnet_naming_style.pascal_with_underscores.capitalization = pascal_case
 # This type has to be empty and has to carry that exact name in that exact namespace: it is the marker
 # the C# compiler looks for to allow `init` accessors and `record` types, and netstandard2.0 does not
 # ship one.
+dotnet_diagnostic.S2094.severity = none
+
+# ======================================================================================================
+# Core's .NET Framework and .NET Standard polyfills
+#
+# Compiled only for netstandard2.0 and net481 (every file is inside #if !NET). Each type copies the shape
+# of the framework's own type, so where that shape breaks a rule, the rule gives way here rather than the
+# shape - and only for the one file that needs it.
+# ======================================================================================================
+
+[src/ResXLocalization.Core/Polyfills/IsExternalInit.cs]
+
+# S2094: Classes should not be empty
+# The same marker as the generator's IsExternalInit.cs above: it has to be empty and has to carry that
+# exact name in that exact namespace for the compiler to allow the readonly record structs in Core.
 dotnet_diagnostic.S2094.severity = none
 
 # ======================================================================================================
