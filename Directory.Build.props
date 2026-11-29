@@ -42,14 +42,34 @@
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 
-    <!-- Framework families used by the shipped libraries, the samples and tests, and the minimum-version
-         package consumers. Keeping the roles distinct prevents a routine SDK update from silently
-         raising the packages' compatibility floor. -->
+    <!-- Framework families, one per role. Keeping the roles distinct prevents a routine SDK update from
+         silently raising the packages' compatibility floor.
+
+         CurrentTargetFramework / CurrentWindowsTargetFramework: the samples, the benchmarks, the
+         generator's test suite and the sample test suites - the things that only need the current SDK.
+
+         LibraryTargetFrameworks / WindowsLibraryTargetFrameworks: modern .NET only. Avalonia ships on
+         LibraryTargetFrameworks, because Avalonia 12, its floor, requires .NET 8.
+
+         ShippedLibraryTargetFrameworks / ShippedWindowsLibraryTargetFrameworks: Core and MessageFormat,
+         and WPF. They are wider than the modern lists because those packages also serve .NET Framework
+         applications (net481) and .NET Standard libraries (netstandard2.0, Core and MessageFormat only -
+         WPF is not part of .NET Standard). A test project cannot target netstandard2.0, which is why
+         these are separate lists rather than a wider LibraryTargetFrameworks.
+
+         TestLibraryTargetFrameworks: the Core and MessageFormat suites, which verify the multi-targeted
+         libraries. On Windows they also run on net481, which exercises the same source and polyfills as
+         the netstandard2.0 build; elsewhere .NET Framework cannot run, so they stay on modern .NET. The
+         package consumers name their frameworks literally and see none of these properties. -->
     <PropertyGroup>
         <CurrentTargetFramework>net10.0</CurrentTargetFramework>
         <CurrentWindowsTargetFramework>net10.0-windows</CurrentWindowsTargetFramework>
         <LibraryTargetFrameworks>net8.0;net10.0</LibraryTargetFrameworks>
         <WindowsLibraryTargetFrameworks>net8.0-windows;net10.0-windows</WindowsLibraryTargetFrameworks>
+        <ShippedLibraryTargetFrameworks>netstandard2.0;net481;$(LibraryTargetFrameworks)</ShippedLibraryTargetFrameworks>
+        <ShippedWindowsLibraryTargetFrameworks>net481;$(WindowsLibraryTargetFrameworks)</ShippedWindowsLibraryTargetFrameworks>
+        <TestLibraryTargetFrameworks>$(LibraryTargetFrameworks)</TestLibraryTargetFrameworks>
+        <TestLibraryTargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Windows'))">net481;$(LibraryTargetFrameworks)</TestLibraryTargetFrameworks>
     </PropertyGroup>
 
     <!-- Naming conventions: every assembly is named after its project file; every namespace lives under

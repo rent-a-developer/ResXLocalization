@@ -12,6 +12,13 @@ namespace RentADeveloper.ResXLocalization.SourceGenerators.Tests;
 /// </summary>
 public class ResxKeysGeneratorTests
 {
+    /// <summary>
+    /// Stands in for the real <c>ResourceKey</c>, so the generated code compiles without Core. Written in
+    /// C# 7.3, so it compiles under every language version a test uses.
+    /// </summary>
+    private const string ResourceKeyStub =
+        "namespace RentADeveloper.ResXLocalization { public readonly struct ResourceKey { public ResourceKey(string key, global::System.Resources.ResourceManager manager) { } } }";
+
     [Fact]
     public void BlankCustomToolNamespace_FallsBackToTheResourceNameNamespace()
     {
@@ -20,7 +27,7 @@ public class ResxKeysGeneratorTests
             ("project/Resources/Strings.resx", Resx(("Greeting", "Hello")))
         );
 
-        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace N.Resources;");
+        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace N.Resources\n{");
     }
 
     [Fact]
@@ -46,7 +53,7 @@ public class ResxKeysGeneratorTests
             .ContainSingle()
             .Which.SourceText.ToString()
             .Should()
-            .Contain("namespace Texts;");
+            .Contain("namespace Texts\n{");
         OutputReasons(driver).Should().Contain(reason => reason != IncrementalStepRunReason.Cached);
     }
 
@@ -60,8 +67,8 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""A_B = new("A B", """);
-        code.Should().Contain("""A_B2 = new("A-B", """);
+        code.Should().Contain("""A_B = new global::RentADeveloper.ResXLocalization.ResourceKey("A B", """);
+        code.Should().Contain("""A_B2 = new global::RentADeveloper.ResXLocalization.ResourceKey("A-B", """);
     }
 
     [Fact]
@@ -80,7 +87,8 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""Line_Break = new("Line\nBreak", """);
+        code.Should()
+            .Contain("""Line_Break = new global::RentADeveloper.ResXLocalization.ResourceKey("Line\nBreak", """);
     }
 
     [Fact]
@@ -91,7 +99,7 @@ public class ResxKeysGeneratorTests
             ("project/Strings.resx", Resx(("Greeting", "Hello")))
         );
 
-        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace My_App.@event;");
+        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace My_App.@event\n{");
     }
 
     [Fact]
@@ -104,8 +112,11 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace Texts.Custom;");
-        code.Should().Contain("""new("N.Resources.Strings", typeof(StringsKeys).Assembly);""");
+        code.Should().Contain("namespace Texts.Custom\n{");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("N.Resources.Strings", typeof(StringsKeys).Assembly);"""
+            );
     }
 
     [Fact]
@@ -118,7 +129,7 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace N.Resources;");
+        code.Should().Contain("namespace N.Resources\n{");
         code.Should().NotContain("My.App");
     }
 
@@ -132,8 +143,11 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace Custom.Ns;");
-        code.Should().Contain("""new("N.Resources.Strings", typeof(StringsKeys).Assembly);""");
+        code.Should().Contain("namespace Custom.Ns\n{");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("N.Resources.Strings", typeof(StringsKeys).Assembly);"""
+            );
         code.Should().NotContain("Custom.Ns.Strings");
         code.Should().NotContain("global::Custom");
     }
@@ -149,7 +163,7 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace Designer.Ns;");
+        code.Should().Contain("namespace Designer.Ns\n{");
         code.Should().NotContain("Texts.Custom");
     }
 
@@ -173,7 +187,7 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace N;");
+        code.Should().Contain("namespace N\n{");
         code.Should().NotContain("My.App");
     }
 
@@ -187,9 +201,12 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace N.My;");
+        code.Should().Contain("namespace N.My\n{");
         code.Should().Contain("public static partial class My_StringsKeys");
-        code.Should().Contain("""new("N.My.Strings", typeof(My_StringsKeys).Assembly);""");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("N.My.Strings", typeof(My_StringsKeys).Assembly);"""
+            );
     }
 
     [Fact]
@@ -241,7 +258,47 @@ public class ResxKeysGeneratorTests
             ("project/Strings.Designer.cs", designer)
         );
 
-        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace @class.Δ;");
+        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace @class.Δ\n{");
+    }
+
+    [Theory]
+    [InlineData("N.Resources.Strings.resources", "namespace N.Resources\n{")]
+    [InlineData("Strings.resources", null)]
+    public void GeneratedKeys_CompileUnderCSharp7_3_WithoutDiagnostics(string logicalName, string? expectedNamespace)
+    {
+        var parseOptions = new CSharpParseOptions(LanguageVersion.CSharp7_3);
+        var result = RunGenerator(
+            new TestMetadata().With("project/Strings.resx", ("LogicalName", logicalName)),
+            LanguageVersion.CSharp7_3,
+            ("project/Strings.resx", Resx(("Greeting", "Hello"), ("class", "Keyword"), ("Say Hi", "Hi")))
+        );
+        var generated = SingleGeneratedSource(result).SourceText;
+
+        // Compiled on its own, with the ResourceKey stub, so that warnings count as well as errors.
+        var compilation = CSharpCompilation.Create(
+            "CSharp73Consumer",
+            [
+                CSharpSyntaxTree.ParseText(generated, parseOptions),
+                CSharpSyntaxTree.ParseText(ResourceKeyStub, parseOptions),
+            ],
+            PlatformReferences(),
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+        );
+
+        compilation
+            .GetDiagnostics()
+            .Where(static diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning)
+            .Should()
+            .BeEmpty();
+
+        if (expectedNamespace is null)
+        {
+            generated.ToString().Should().NotContain("namespace");
+        }
+        else
+        {
+            generated.ToString().Should().Contain(expectedNamespace);
+        }
     }
 
     [Fact]
@@ -256,7 +313,10 @@ public class ResxKeysGeneratorTests
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
         code.Should().Contain("class Order_StatusKeys");
-        code.Should().Contain("""new("N.Order-Status", typeof(Order_StatusKeys).Assembly);""");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("N.Order-Status", typeof(Order_StatusKeys).Assembly);"""
+            );
         code.Should().NotContain("namespace");
     }
 
@@ -270,8 +330,9 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""Some_Key_1 = new("Some Key-1", """);
-        code.Should().Contain("""_2Fast = new("2Fast", """);
+        code.Should()
+            .Contain("""Some_Key_1 = new global::RentADeveloper.ResXLocalization.ResourceKey("Some Key-1", """);
+        code.Should().Contain("""_2Fast = new global::RentADeveloper.ResXLocalization.ResourceKey("2Fast", """);
     }
 
     [Fact]
@@ -286,7 +347,10 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""StringsKeys2 = new("StringsKeys", ResourceManager);""");
+        code.Should()
+            .Contain(
+                """StringsKeys2 = new global::RentADeveloper.ResXLocalization.ResourceKey("StringsKeys", ResourceManager);"""
+            );
     }
 
     [Fact]
@@ -297,7 +361,10 @@ public class ResxKeysGeneratorTests
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
         code.Should().Contain("public static global::System.Resources.ResourceManager ResourceManager { get; }");
-        code.Should().Contain("""ResourceManager2 = new("ResourceManager", ResourceManager);""");
+        code.Should()
+            .Contain(
+                """ResourceManager2 = new global::RentADeveloper.ResXLocalization.ResourceKey("ResourceManager", ResourceManager);"""
+            );
     }
 
     [Fact]
@@ -310,8 +377,8 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""@class = new("class", """);
-        code.Should().Contain("""@event = new("event", """);
+        code.Should().Contain("""@class = new global::RentADeveloper.ResXLocalization.ResourceKey("class", """);
+        code.Should().Contain("""@event = new global::RentADeveloper.ResXLocalization.ResourceKey("event", """);
     }
 
     [Fact]
@@ -324,8 +391,11 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace Totally.Custom;");
-        code.Should().Contain("""new("Totally.Custom.Name", typeof(LogicalKeys).Assembly);""");
+        code.Should().Contain("namespace Totally.Custom\n{");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("Totally.Custom.Name", typeof(LogicalKeys).Assembly);"""
+            );
     }
 
     [Theory]
@@ -394,17 +464,23 @@ public class ResxKeysGeneratorTests
         source.HintName.Should().MatchRegex(@"^My\.App\.Resources\.StringsKeys\.[0-9a-f]{8}\.g\.cs$");
 
         var code = source.SourceText.ToString();
-        code.Should().Contain("namespace My.App.Resources;");
+        code.Should().Contain("namespace My.App.Resources\n{");
         code.Should().Contain("public static partial class StringsKeys");
         code.Should()
             .Contain(
                 """
                 public static global::System.Resources.ResourceManager ResourceManager { get; } =
-                        new("N.Resources.Strings", typeof(StringsKeys).Assembly);
+                            new global::System.Resources.ResourceManager("N.Resources.Strings", typeof(StringsKeys).Assembly);
                 """
             );
-        code.Should().Contain("""Greeting = new("Greeting", ResourceManager);""");
-        code.Should().Contain("""WindowTitle = new("WindowTitle", ResourceManager);""");
+        code.Should()
+            .Contain(
+                """Greeting = new global::RentADeveloper.ResXLocalization.ResourceKey("Greeting", ResourceManager);"""
+            );
+        code.Should()
+            .Contain(
+                """WindowTitle = new global::RentADeveloper.ResXLocalization.ResourceKey("WindowTitle", ResourceManager);"""
+            );
     }
 
     [Fact]
@@ -438,7 +514,8 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""Say__Hi__now = new("Say \"Hi\" now", """);
+        code.Should()
+            .Contain("""Say__Hi__now = new global::RentADeveloper.ResXLocalization.ResourceKey("Say \"Hi\" now", """);
     }
 
     [Fact]
@@ -477,7 +554,7 @@ public class ResxKeysGeneratorTests
         );
 
         // Pairing is what puts the class into the designer's namespace instead of the resource name's.
-        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace My.App;");
+        SingleGeneratedSource(result).SourceText.ToString().Should().Contain("namespace My.App\n{");
     }
 
     [Fact]
@@ -490,8 +567,11 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace My_App.@event;");
-        code.Should().Contain("""new("My-App.event.Strings", typeof(StringsKeys).Assembly);""");
+        code.Should().Contain("namespace My_App.@event\n{");
+        code.Should()
+            .Contain(
+                """new global::System.Resources.ResourceManager("My-App.event.Strings", typeof(StringsKeys).Assembly);"""
+            );
     }
 
     [Theory]
@@ -522,22 +602,28 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("namespace N.Resources;");
+        code.Should().Contain("namespace N.Resources\n{");
         code.Should().Contain("public static partial class StringsKeys");
         code.Should()
             .Contain(
                 """
                 {
-                    /// <summary>
-                    /// The resource manager of Strings.resx - the instance every key of this class uses. Register this
-                    /// instance for search-all lookups, and pass it for scoped lookups.
-                    /// </summary>
-                    public static global::System.Resources.ResourceManager ResourceManager { get; } =
-                        new("N.Resources.Strings", typeof(StringsKeys).Assembly);
+                        /// <summary>
+                        /// The resource manager of Strings.resx - the instance every key of this class uses. Register this
+                        /// instance for search-all lookups, and pass it for scoped lookups.
+                        /// </summary>
+                        public static global::System.Resources.ResourceManager ResourceManager { get; } =
+                            new global::System.Resources.ResourceManager("N.Resources.Strings", typeof(StringsKeys).Assembly);
                 """
             );
-        code.Should().Contain("""Greeting = new("Greeting", ResourceManager);""");
-        code.Should().Contain("""WindowTitle = new("WindowTitle", ResourceManager);""");
+        code.Should()
+            .Contain(
+                """Greeting = new global::RentADeveloper.ResXLocalization.ResourceKey("Greeting", ResourceManager);"""
+            );
+        code.Should()
+            .Contain(
+                """WindowTitle = new global::RentADeveloper.ResXLocalization.ResourceKey("WindowTitle", ResourceManager);"""
+            );
     }
 
     [Fact]
@@ -717,7 +803,7 @@ public class ResxKeysGeneratorTests
 
         var code = SingleGeneratedSource(result).SourceText.ToString();
 
-        code.Should().Contain("""Greeting = new("Greeting", """);
+        code.Should().Contain("""Greeting = new global::RentADeveloper.ResXLocalization.ResourceKey("Greeting", """);
         code.Should().NotContain("$this");
     }
 
@@ -748,6 +834,11 @@ public class ResxKeysGeneratorTests
             .SelectMany(run => run.Outputs)
             .Select(output => output.Reason);
 
+    private static IEnumerable<MetadataReference> PlatformReferences() =>
+        ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+            .Split(Path.PathSeparator)
+            .Select(static path => MetadataReference.CreateFromFile(path));
+
     private static string Resx(params (string Name, string Value)[] entries)
     {
         var builder = new StringBuilder();
@@ -773,23 +864,25 @@ public class ResxKeysGeneratorTests
     private static GeneratorDriverRunResult RunGenerator(
         TestMetadata metadata,
         params (string Path, string Content)[] files
+    ) => RunGenerator(metadata, LanguageVersion.Latest, files);
+
+    private static GeneratorDriverRunResult RunGenerator(
+        TestMetadata metadata,
+        LanguageVersion languageVersion,
+        params (string Path, string Content)[] files
     )
     {
-        var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
-            .Split(Path.PathSeparator)
-            .Select(static path => MetadataReference.CreateFromFile(path));
+        // The generated trees are parsed with the driver's parse options, which is what the generator's
+        // ParseOptionsProvider reports; the input trees use the same ones, as in a real compilation.
+        var parseOptions = new CSharpParseOptions(languageVersion);
         var sourceTrees = files
             .Where(static file => file.Path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
-            .Select(static file => CSharpSyntaxTree.ParseText(file.Content, path: file.Path))
-            .Append(
-                CSharpSyntaxTree.ParseText(
-                    "namespace RentADeveloper.ResXLocalization { public readonly struct ResourceKey { public ResourceKey(string key, global::System.Resources.ResourceManager manager) { } } }"
-                )
-            );
+            .Select(file => CSharpSyntaxTree.ParseText(file.Content, parseOptions, file.Path))
+            .Append(CSharpSyntaxTree.ParseText(ResourceKeyStub, parseOptions));
         var compilation = CSharpCompilation.Create(
             "Tests",
             sourceTrees,
-            references,
+            PlatformReferences(),
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
         );
 
@@ -800,7 +893,7 @@ public class ResxKeysGeneratorTests
         GeneratorDriver driver = CSharpGeneratorDriver.Create(
             [new ResxKeysGenerator().AsSourceGenerator()],
             additionalTexts,
-            parseOptions: null,
+            parseOptions,
             optionsProvider: metadata
         );
         driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var outputCompilation, out _);

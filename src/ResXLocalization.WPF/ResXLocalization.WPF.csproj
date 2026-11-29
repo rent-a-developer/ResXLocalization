@@ -3,8 +3,11 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <!-- WPF is Windows-only and does not support Native AOT.
-         net8.0 (LTS) keeps the library usable for the large installed base; net10.0 is current. -->
-    <TargetFrameworks>$(WindowsLibraryTargetFrameworks)</TargetFrameworks>
+         net481 serves .NET Framework WPF applications; net8.0 (LTS) keeps the library usable for the large
+         installed base; net10.0 is current. No netstandard2.0, because WPF is not part of .NET Standard.
+         ResXLocalization.Avalonia has no .NET Framework counterpart on purpose: Avalonia 12, its floor,
+         requires .NET 8. -->
+    <TargetFrameworks>$(ShippedWindowsLibraryTargetFrameworks)</TargetFrameworks>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 

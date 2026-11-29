@@ -10,7 +10,7 @@
 [![Coverage](https://codecov.io/gh/rent-a-developer/ResXLocalization/branch/main/graph/badge.svg)](https://codecov.io/gh/rent-a-developer/ResXLocalization)
 [![NuGet: Avalonia](https://img.shields.io/nuget/v/ResXLocalization.Avalonia?logo=nuget&label=ResXLocalization.Avalonia)](https://www.nuget.org/packages/ResXLocalization.Avalonia)
 [![NuGet: WPF](https://img.shields.io/nuget/v/ResXLocalization.WPF?logo=nuget&label=ResXLocalization.WPF)](https://www.nuget.org/packages/ResXLocalization.WPF)
-[![.NET 8 | 10](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET Framework 4.8.1 | .NET 8 | 10](https://img.shields.io/badge/.NET-4.8.1%20%7C%208.0%20%7C%2010.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Native AOT (Avalonia)](https://img.shields.io/badge/Native%20AOT-Avalonia-2ea44f)](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
 [![API docs](https://img.shields.io/badge/API%20docs-GitHub%20Pages-2b6cb0)](https://rent-a-developer.github.io/ResXLocalization/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
@@ -60,8 +60,13 @@ Localizer.Current.CurrentCulture = new CultureInfo("de");
 
 ## Requirements
 
-- An app targeting **.NET 8** or later, built with the **.NET 8 SDK or later**.
+- An app targeting **.NET 8** or later, or - for **WPF** - **.NET Framework 4.8.1**.
+- Built with the **.NET 8 SDK or later**, or **Visual Studio 2022 17.8** or later (Roslyn 4.8, which the
+  source generator needs on every target framework).
 - For **Avalonia**: **Avalonia 12**. For **WPF**: **Windows**.
+- The packages referenced with **`PackageReference`**. A `packages.config` project is not supported: NuGet
+  ignores the packages' `buildTransitive` folder there, so it gets no `.resx` wiring and no generated keys.
+  See [.NET Framework and .NET Standard](docs/guides/net-framework.md).
 - **`.resx`** resource files. A `.Designer.cs` accessor is not required: every neutral `.resx` gets
   typed keys, with or without one - see [Generated keys](docs/reference/generated-keys.md).
 
@@ -79,9 +84,13 @@ dotnet add package ResXLocalization.WPF
 
 |                | [`ResXLocalization.Avalonia`](https://www.nuget.org/packages/ResXLocalization.Avalonia) | [`ResXLocalization.WPF`](https://www.nuget.org/packages/ResXLocalization.WPF) |
 | -------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **Targets**    | `net8.0` · `net10.0`                                                                     | `net8.0-windows` · `net10.0-windows`                                           |
+| **Targets**    | `net8.0` · `net10.0`                                                                     | `net481` · `net8.0-windows` · `net10.0-windows`                                |
 | **Platforms**  | cross-platform (Avalonia 12)                                                             | Windows only                                                                   |
 | **Native AOT** | ✅ Fully supported                                                                        | ❌ Not supported (WPF limitation)                                               |
+
+`ResXLocalization.Core` and `ResXLocalization.MessageFormat` target `netstandard2.0`, `net481`, `net8.0`
+and `net10.0`, so a .NET Standard 2.0 library can reference them too. Avalonia has no .NET Framework build,
+because Avalonia 12 requires .NET 8. Native AOT and trimming apply to .NET 8 and later only.
 
 That's it - the source generator and the build wiring for your `.resx` files are included; there is
 nothing else to configure.
@@ -342,6 +351,7 @@ explains what each benchmark measures and links the latest results and their his
 | [ICU MessageFormat](docs/guides/message-format.md) | The opt-in `ResXLocalization.MessageFormat` package: `plural` and `select` through `Localizer.Current.UseMessageFormat()`, argument mapping, format culture, styles, and migrating resource values to ICU syntax |
 | [Design time and previewers](docs/guides/design-time.md) | `DesignTime.Culture` for the preview language, the culture a previewer uses without it, search-all lookups and ICU in the WPF designer, and what to expect in Rider's WPF previewer |
 | [Native AOT and trimming](docs/guides/native-aot.md) | What to declare, how to publish, and what a trimming failure looks like |
+| [.NET Framework and .NET Standard](docs/guides/net-framework.md) | Supported frameworks per package, PackageReference only, Visual Studio 2022 17.8, generated keys under C# 7.3, binding redirects |
 | [Migrating to 2.0](docs/guides/migration-2.0.md) | Each breaking change of 2.0, with what to do |
 | [Generated keys](docs/reference/generated-keys.md) | Which `.resx` files qualify, what becomes a key, the generator diagnostics, the Roslyn floor |
 | [API reference](https://rent-a-developer.github.io/ResXLocalization/) | Every public type and member |

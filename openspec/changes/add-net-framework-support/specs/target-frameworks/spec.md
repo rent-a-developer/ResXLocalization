@@ -66,13 +66,10 @@ or any later version, with the same members, names and values on every language 
 - **THEN** the generated keys class compiles without errors, and its keys resolve the same strings as in a
   project on the latest language version
 
-#### Scenario: A modern project keeps nullable annotations
-- **WHEN** a project with language version C# 8 or later builds a `.resx` through the packaged generator
-- **THEN** the generated keys class is compiled in a nullable-enabled context
-
-#### Scenario: A C# 7.3 project gets no nullable directive
-- **WHEN** a project with language version C# 7.3 builds a `.resx` through the packaged generator
-- **THEN** the generated source contains no `#nullable` directive, so it produces no language-version error
+#### Scenario: The generated source has no nullable directive
+- **WHEN** a project of any language version builds a `.resx` through the packaged generator
+- **THEN** the generated source contains no `#nullable` directive, so it produces no language-version error on
+  C# 7.3 and no nullable warning at any call site on C# 8 or later
 
 ### Requirement: Only PackageReference consumption is supported
 The packages SHALL support projects that reference them with `PackageReference`. The documentation SHALL state

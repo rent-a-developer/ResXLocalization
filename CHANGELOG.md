@@ -14,6 +14,19 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - A [benchmark results page](https://rent-a-developer.github.io/ResXLocalization/guides/benchmarks.html) in
   the documentation: what each lookup, markup extension and culture switch costs compared with the `.resx`
   designer class, with the latest results and their history on `main`.
+- .NET Framework 4.8.1 and .NET Standard 2.0 support. `ResXLocalization.Core` and
+  `ResXLocalization.MessageFormat` now also target `netstandard2.0` and `net481`, and `ResXLocalization.WPF`
+  targets `net481`, with the same public API and no new package dependencies. `ResXLocalization.Avalonia`
+  stays on .NET 8 and later, which Avalonia 12 requires. Native AOT and trimming remain .NET 8 and later only.
+  See [.NET Framework and .NET Standard](https://rent-a-developer.github.io/ResXLocalization/guides/net-framework.html).
+- The generated keys classes compile under C# 7.3, the default of .NET Framework projects. Their syntax
+  changes for every project - a braced namespace block instead of a file-scoped namespace, and explicitly
+  typed `new` expressions - and no longer contains `#nullable enable`, so its `ResourceManager` property is
+  nullable-oblivious, which produces no nullable warning. Their members, names and values are unchanged;
+  projects that check generated files into source control see a diff.
+- Only `PackageReference` consumption is supported: a `packages.config` project ignores the packages'
+  `buildTransitive` folder and gets no `.resx` wiring and no generated keys. The source generator needs
+  Visual Studio 2022 17.8 (Roslyn 4.8) or the .NET 8 SDK or later, on .NET Framework too.
 
 ## [2.0.0] - 2026-10-20
 

@@ -15,5 +15,6 @@ internal sealed class DictionaryResourceManager(params (string Key, string Value
     );
 
     /// <inheritdoc />
-    public override string? GetString(string name, CultureInfo? culture) => this.values.GetValueOrDefault(name);
+    public override string? GetString(string name, CultureInfo? culture) =>
+        this.values.TryGetValue(name, out var value) ? value : null;
 }

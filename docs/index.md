@@ -18,6 +18,7 @@ installation and a quick start. These pages are the full documentation.
 | [ICU MessageFormat](guides/message-format.md) | The opt-in `ResXLocalization.MessageFormat` package: `plural` and `select` through `Localizer.Current.UseMessageFormat()`, argument mapping, format culture, styles, and migrating resource values to ICU syntax |
 | [Design time and previewers](guides/design-time.md) | `DesignTime.Culture` for the preview language, the culture a previewer uses without it, search-all lookups and ICU in the WPF designer, and what to expect in Rider's WPF previewer |
 | [Native AOT and trimming](guides/native-aot.md) | What to declare, how to publish, and why the repository's own gate runs the native binary |
+| [.NET Framework and .NET Standard](guides/net-framework.md) | Supported frameworks per package, PackageReference only, Visual Studio 2022 17.8, generated keys under C# 7.3, binding redirects |
 | [Migrating to 2.0](guides/migration-2.0.md) | Each breaking change of 2.0, with what to do |
 
 ## Reference
@@ -42,9 +43,13 @@ The generated reference covers the runtime assemblies:
 | Package | UI framework | Targets | Native AOT |
 | --- | --- | --- | --- |
 | `ResXLocalization.Avalonia` | Avalonia 12 | `net8.0`, `net10.0` | Supported |
-| `ResXLocalization.WPF` | WPF | `net8.0-windows`, `net10.0-windows` | Not supported — a WPF limitation |
-| `ResXLocalization.Core` | none | `net8.0`, `net10.0` | Supported |
-| `ResXLocalization.MessageFormat` | none | `net8.0`, `net10.0` | Supported |
+| `ResXLocalization.WPF` | WPF | `net481`, `net8.0-windows`, `net10.0-windows` | Not supported — a WPF limitation |
+| `ResXLocalization.Core` | none | `netstandard2.0`, `net481`, `net8.0`, `net10.0` | Supported on .NET 8 and later |
+| `ResXLocalization.MessageFormat` | none | `netstandard2.0`, `net481`, `net8.0`, `net10.0` | Supported on .NET 8 and later |
+
+The packages need `PackageReference` - a `packages.config` project gets no `.resx` wiring and no generated
+keys - and Visual Studio 2022 17.8 (Roslyn 4.8) or the .NET 8 SDK or later. See
+[.NET Framework and .NET Standard](guides/net-framework.md).
 
 Install the package for your UI framework; it brings the engine, the source generator and the build
 wiring with it. Core arrives as a dependency, and one copy of it satisfies both UI packages in an

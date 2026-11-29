@@ -32,10 +32,11 @@ public sealed class Localizer : ILocalizer
     private CultureInfo currentCulture = CultureInfo.CurrentUICulture;
 
     /// <summary>
-    /// The search set for key-only and enum lookups, in registration order. Mutations swap the whole
-    /// immutable array (copy-on-write; see <see cref="RegisterResourceManager" />).
+    /// The search set for key-only and enum lookups, in registration order. Mutations replace the whole
+    /// array with a new one, and an array is never written after it is assigned here (copy-on-write; see
+    /// <see cref="RegisterResourceManager" />).
     /// </summary>
-    private ImmutableArray<ResourceManager> resourceManagers = [];
+    private ResourceManager[] resourceManagers = [];
 
     /// <summary>
     /// Initializes a new, isolated localizer with no registered resource managers. The XAML markup
@@ -70,7 +71,10 @@ public sealed class Localizer : ILocalizer
         get;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
             field = value;
         }
     } = new Localizer();
@@ -81,7 +85,10 @@ public sealed class Localizer : ILocalizer
         get => this.currentCulture;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
             if (Equals(this.currentCulture, value))
             {
@@ -103,7 +110,10 @@ public sealed class Localizer : ILocalizer
         get;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
             if (ReferenceEquals(field, value))
             {
@@ -121,7 +131,10 @@ public sealed class Localizer : ILocalizer
         get;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
             if (ReferenceEquals(field, value))
             {
@@ -139,7 +152,10 @@ public sealed class Localizer : ILocalizer
         get;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
             if (ReferenceEquals(field, value))
             {
@@ -160,7 +176,7 @@ public sealed class Localizer : ILocalizer
     /// <inheritdoc />
     public void ClearResourceManagers()
     {
-        if (this.resourceManagers.IsEmpty)
+        if (this.resourceManagers.Length == 0)
         {
             return;
         }
@@ -213,7 +229,10 @@ public sealed class Localizer : ILocalizer
     {
         // An uninitialized ResourceKey, such as default(ResourceKey), has no Manager. Without this check the
         // lookup below would receive a null manager and search all registered managers instead of throwing.
-        ArgumentNullException.ThrowIfNull(key.Manager);
+        if (key.Manager is null)
+        {
+            throw new ArgumentNullException(nameof(key), "The resource key has no resource manager.");
+        }
 
         return this.Get(key.Name, arguments, key.Manager);
     }
@@ -226,7 +245,10 @@ public sealed class Localizer : ILocalizer
         string? keyPrefix = null
     )
     {
-        ArgumentNullException.ThrowIfNull(value);
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
 
         return this.Get(this.BuildEnumKey(value, keyPrefix), arguments, resourceManager);
     }
@@ -247,7 +269,10 @@ public sealed class Localizer : ILocalizer
     /// <inheritdoc />
     public IReadOnlyList<CultureInfo> GetAvailableCultures(ResourceManager resourceManager)
     {
-        ArgumentNullException.ThrowIfNull(resourceManager);
+        if (resourceManager is null)
+        {
+            throw new ArgumentNullException(nameof(resourceManager));
+        }
 
         var cultures = new HashSet<CultureInfo>();
         CollectAvailableCultures(resourceManager, cultures);
@@ -286,9 +311,12 @@ public sealed class Localizer : ILocalizer
     /// </exception>
     public void RegisterResourceManager(ResourceManager resourceManager)
     {
-        ArgumentNullException.ThrowIfNull(resourceManager);
+        if (resourceManager is null)
+        {
+            throw new ArgumentNullException(nameof(resourceManager));
+        }
 
-        if (this.resourceManagers.Contains(resourceManager))
+        if (Array.IndexOf(this.resourceManagers, resourceManager) >= 0)
         {
             return;
         }
@@ -318,25 +346,35 @@ public sealed class Localizer : ILocalizer
             }
         }
 
-        // Copy-on-write: register/unregister/clear swap the whole immutable array atomically, so a
-        // lookup that reads the field once (foreach captures the struct value) never enumerates a
-        // collection being mutated - even from a stray background thread - while keeping the
-        // documented UI-thread contract for culture changes.
-        this.resourceManagers = this.resourceManagers.Add(resourceManager);
+        // Copy-on-write: register/unregister/clear replace the whole array with a new one in a single
+        // reference assignment, and a published array is never mutated, so a lookup that reads the field
+        // once (foreach over an array reads it once and enumerates that snapshot) never enumerates a
+        // collection being mutated - even from a stray background thread - while keeping the documented
+        // UI-thread contract for culture changes.
+        this.resourceManagers = [.. this.resourceManagers, resourceManager];
         this.AdvanceRefreshTriggeringRevision();
     }
 
     /// <inheritdoc />
     public bool UnregisterResourceManager(ResourceManager resourceManager)
     {
-        ArgumentNullException.ThrowIfNull(resourceManager);
+        if (resourceManager is null)
+        {
+            throw new ArgumentNullException(nameof(resourceManager));
+        }
 
-        var updated = this.resourceManagers.Remove(resourceManager);
+        var current = this.resourceManagers;
+        var index = Array.IndexOf(current, resourceManager);
 
-        if (updated == this.resourceManagers)
+        if (index < 0)
         {
             return false;
         }
+
+        // A new array without the element, never an in-place change: see RegisterResourceManager.
+        var updated = new ResourceManager[current.Length - 1];
+        Array.Copy(current, 0, updated, 0, index);
+        Array.Copy(current, index + 1, updated, index, current.Length - index - 1);
 
         this.resourceManagers = updated;
         this.AdvanceRefreshTriggeringRevision();

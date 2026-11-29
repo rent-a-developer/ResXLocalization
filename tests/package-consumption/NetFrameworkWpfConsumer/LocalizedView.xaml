@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="NetFrameworkWpfConsumer.LocalizedView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.WPF;assembly=ResXLocalization.WPF"
+             xmlns:resources="clr-namespace:NetFrameworkWpfConsumer.Resources">
+    <StackPanel>
+        <!--
+            A typed key of a .resx without a designer. Compiling it needs StringsKeys in WPF's temporary
+            markup-compile pass, so the generator has to run there on .NET Framework too.
+        -->
+        <TextBlock x:Name="GreetingText"
+                   Text="{l:Localize {x:Static resources:StringsKeys.Greeting}}" />
+    </StackPanel>
+</UserControl>

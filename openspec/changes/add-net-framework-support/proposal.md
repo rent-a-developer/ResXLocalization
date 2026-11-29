@@ -19,12 +19,15 @@ differences. GitHub issue #57.
   deliberate break in the usual WPF/Avalonia parity.
 - **Generated keys compile under C# 7.3.** .NET Framework projects default to C# 7.3, and the generated
   `<FileName>Keys` class uses C# 9 and C# 10 syntax today. The generator emits only C# 7.3 syntax - a braced
-  namespace and explicitly typed `new` expressions - for every project. `#nullable enable` is the one line that
-  depends on the project: it is emitted only when the project's language version is C# 8 or later, so modern
-  projects keep the nullable annotations of the generated code.
-- **Internal polyfills** for the BCL APIs Core and MessageFormat use that `netstandard2.0` and `net481` lack
-  (`ArgumentNullException.ThrowIfNull`, `IsExternalInit`, `DynamicallyAccessedMembersAttribute` and the
-  attributes they need). Compiled only for those targets, and never public.
+  namespace and explicitly typed `new` expressions - for every project, and no longer emits `#nullable enable`,
+  which C# 7.3 rejects. The generated file is then in a disabled nullable context in every project, so its
+  `ResourceManager` property is nullable-oblivious; it is never null, and no call site gets a warning.
+- **Internal polyfills** in Core for the compiler and trimming types it uses that `netstandard2.0` and
+  `net481` lack (`IsExternalInit`, `DynamicallyAccessedMembersAttribute`, `DynamicallyAccessedMemberTypes`).
+  Compiled only for those targets, and never public.
+- **Argument checks written out.** `ArgumentNullException.ThrowIfNull` does not exist on the new targets, so
+  Core and MessageFormat check their arguments with `if (x is null) throw new ArgumentNullException(...)` on
+  every target, and CA1510 is turned off.
 - **No new runtime dependency.** `Localizer`'s list of registered resource managers stops using
   `ImmutableArray<T>`, which on the new targets would add a `System.Collections.Immutable` package dependency.
   The thread-safety guarantee of a lookup stays the same.
@@ -62,8 +65,9 @@ None. The only existing spec, `performance-benchmarks`, is unaffected: the bench
 - **Build**: `Directory.Build.props` gains framework properties for the shipped libraries; the shared lists
   used by tests, samples and consumers stay as they are. `ResXLocalization.NonWindows.slnf` must still build on
   Linux and macOS.
-- **Code**: `src/ResXLocalization.Core` (polyfills, `Localizer.resourceManagers`, `GlobalUsings.cs`, an
-  `InternalsVisibleTo`), `src/ResXLocalization.MessageFormat` (target frameworks only),
+- **Code**: `src/ResXLocalization.Core` (polyfills, argument checks, `Localizer.resourceManagers`,
+  `GlobalUsings.cs`), `src/ResXLocalization.MessageFormat` (target frameworks, one argument check), `.editorconfig`
+  (CA1510),
   `src/ResXLocalization.WPF/LocalizeEnumConverter.cs` (one nullability fix), and
   `src/ResXLocalization.SourceGenerators/ResxKeysGenerator.cs` (emitted syntax).
 - **Generated code**: every consumer's `<FileName>Keys` class changes syntax. Its members, names and

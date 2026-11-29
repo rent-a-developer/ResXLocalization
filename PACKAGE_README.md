@@ -30,7 +30,9 @@ dotnet add package ResXLocalization.WPF        # WPF
 | Package | UI framework | Targets | Native AOT |
 | ------- | ------------ | ------- | ---------- |
 | `ResXLocalization.Avalonia` | Avalonia 12 | `net8.0` · `net10.0` | ✅ |
-| `ResXLocalization.WPF` | WPF | `net8.0-windows` · `net10.0-windows` | ❌ (WPF limitation) |
+| `ResXLocalization.WPF` | WPF | `net481` · `net8.0-windows` · `net10.0-windows` | ❌ (WPF limitation) |
+| `ResXLocalization.Core` | none | `netstandard2.0` · `net481` · `net8.0` · `net10.0` | ✅ (.NET 8+) |
+| `ResXLocalization.MessageFormat` | none | `netstandard2.0` · `net481` · `net8.0` · `net10.0` | ✅ (.NET 8+) |
 
 Both share the same UI-agnostic engine (`ILocalizer` / `Localizer.Current`, `ResourceKey`), the same
 source generator and the same MSBuild wiring, all of which arrive with the package you install.
@@ -43,8 +45,13 @@ For messages whose wording depends on the arguments - `plural` and `select`, suc
 
 ## Requirements
 
-- An app targeting **.NET 8** or later, built with the **.NET 8 SDK or later**.
+- An app targeting **.NET 8** or later, or - for **WPF** - **.NET Framework 4.8.1**.
+- Built with the **.NET 8 SDK or later**, or **Visual Studio 2022 17.8** or later (Roslyn 4.8, which the
+  source generator needs on every target framework).
 - For **Avalonia**: **Avalonia 12**. For **WPF**: **Windows**.
+- The packages referenced with **`PackageReference`**. A `packages.config` project is not supported: NuGet
+  ignores the packages' `buildTransitive` folder there, so it gets no `.resx` wiring and no generated keys.
+  See [.NET Framework and .NET Standard](https://rent-a-developer.github.io/ResXLocalization/guides/net-framework.html).
 - `.resx` files. A `.Designer.cs` accessor is not required: every neutral `.resx` gets typed keys,
   with or without one.
 

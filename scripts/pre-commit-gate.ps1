@@ -31,7 +31,9 @@
                           Run: pwsh -File scripts/pre-release-gate.ps1 -SkipNativeAot -SkipDocumentation
                                which packs and then runs all of them on the pinned SDK, on both of
                                the target frameworks of AvaloniaConsumer and MessageFormatConsumer,
-                               and again on the .NET 8 SDK.
+                               and again on the .NET 8 SDK. On Windows that includes the WPF
+                               consumers, among them NetFrameworkWpfConsumer, a net481 application
+                               on C# 7.3.
 
 .PARAMETER Fix
     Apply style, formatting and member ordering to the working tree before the checks, instead of only
@@ -285,8 +287,8 @@ else
 
 # --- 5. Tests -----------------------------------------------------------------------------------------
 # The solution (or the filter) is the source of truth for the project set, and `dotnet test` discovers its
-# test projects and runs every target framework automatically - so the Core suite runs on net8.0 and
-# net10.0 from one command, and the summary names each one.
+# test projects and runs every target framework automatically - so the Core and MessageFormat suites run
+# on net8.0 and net10.0 from one command, on Windows on net481 as well, and the summary names each one.
 
 if ($SkipBuild -or $SkipTests -or $failures.Contains('build'))
 {

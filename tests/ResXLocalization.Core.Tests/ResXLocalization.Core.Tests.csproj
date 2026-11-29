@@ -1,8 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- The engine multi-targets net8.0;net10.0, so its contract is verified on both. -->
-    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <!-- The engine ships for netstandard2.0, net481, net8.0 and net10.0. Its contract is verified on net8.0
+         and net10.0 everywhere, and on Windows on net481 too, which runs the same source and polyfills as
+         the netstandard2.0 build (a test project cannot target netstandard2.0 itself). -->
+    <TargetFrameworks>$(TestLibraryTargetFrameworks)</TargetFrameworks>
+    <!-- xUnit v3 test projects are executables; .NET Framework needs it stated, modern .NET is unaffected. -->
+    <OutputType>Exe</OutputType>
   </PropertyGroup>
 
   <ItemGroup>
