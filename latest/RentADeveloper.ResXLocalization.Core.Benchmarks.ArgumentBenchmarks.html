@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>RentADeveloper.ResXLocalization.Core.Benchmarks.ArgumentBenchmarks-20261026-183146</title>
+<title>RentADeveloper.ResXLocalization.Core.Benchmarks.ArgumentBenchmarks-20261129-164735</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,10 +13,10 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33650/24H2/2024Update/HudsonValley) (Hyper-V)
-AMD EPYC 7763 2.44GHz, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host] : .NET 10.0.14 (10.0.14, 10.0.1426.52326), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+INTEL XEON PLATINUM 8573C 2.30GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host] : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
 </code></pre>
 <pre><code>Toolchain=InProcessEmitToolchain  IterationCount=15  IterationTime=100ms  
 WarmupCount=3  
@@ -25,10 +25,10 @@ WarmupCount=3
 <table>
 <thead><tr><th>Method                </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>GetWithFromObject</td><td>944.6 ns</td><td>98.09 ns</td><td>86.95 ns</td><td>6.74</td><td>0.60</td><td>0.0873</td><td>1512 B</td><td>14.54</td>
-</tr><tr><td>GetWithFromTuples</td><td>819.0 ns</td><td>28.21 ns</td><td>23.56 ns</td><td>5.85</td><td>0.17</td><td>0.0795</td><td>1392 B</td><td>13.38</td>
-</tr><tr><td>GetWithFromValues</td><td>571.7 ns</td><td>36.64 ns</td><td>34.28 ns</td><td>4.08</td><td>0.24</td><td>0.0501</td><td>856 B</td><td>8.23</td>
-</tr><tr><td>StringFormatDesignerProperty</td><td>140.1 ns</td><td>0.97 ns</td><td>0.86 ns</td><td>1.00</td><td>0.01</td><td>0.0058</td><td>104 B</td><td>1.00</td>
+</thead><tbody><tr><td>GetWithFromObject</td><td>1,057.3 ns</td><td>94.23 ns</td><td>88.14 ns</td><td>9.45</td><td>0.77</td><td>0.0108</td><td>1512 B</td><td>14.54</td>
+</tr><tr><td>GetWithFromTuples</td><td>1,061.6 ns</td><td>57.03 ns</td><td>50.55 ns</td><td>9.49</td><td>0.45</td><td>0.0107</td><td>1392 B</td><td>13.38</td>
+</tr><tr><td>GetWithFromValues</td><td>843.3 ns</td><td>48.13 ns</td><td>45.02 ns</td><td>7.54</td><td>0.40</td><td>0.0080</td><td>856 B</td><td>8.23</td>
+</tr><tr><td>StringFormatDesignerProperty</td><td>111.9 ns</td><td>1.59 ns</td><td>1.33 ns</td><td>1.00</td><td>0.02</td><td>0.0012</td><td>104 B</td><td>1.00</td>
 </tr></tbody></table>
 </body>
 </html>

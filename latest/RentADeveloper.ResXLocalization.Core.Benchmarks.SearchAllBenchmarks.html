@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>RentADeveloper.ResXLocalization.Core.Benchmarks.SearchAllBenchmarks-20261026-183225</title>
+<title>RentADeveloper.ResXLocalization.Core.Benchmarks.SearchAllBenchmarks-20261129-164814</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,24 +13,24 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33650/24H2/2024Update/HudsonValley) (Hyper-V)
-AMD EPYC 7763 2.44GHz, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host] : .NET 10.0.14 (10.0.14, 10.0.1426.52326), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+INTEL XEON PLATINUM 8573C 2.30GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host] : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
 </code></pre>
 <pre><code>Toolchain=InProcessEmitToolchain  IterationCount=15  IterationTime=100ms  
 WarmupCount=3  
 </code></pre>
 
 <table>
-<thead><tr><th>Method         </th><th>ManagerCount</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+<thead><tr><th>Method         </th><th>ManagerCount</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>GetStringKeySearchAll</td><td>1</td><td>55.66 ns</td><td>0.442 ns</td><td>0.369 ns</td><td>1.36</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>HandWrittenSearchAll</td><td>1</td><td>40.91 ns</td><td>0.137 ns</td><td>0.114 ns</td><td>1.00</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>GetStringKeySearchAll</td><td>5</td><td>802.78 ns</td><td>1.983 ns</td><td>1.656 ns</td><td>1.04</td><td>0.0161</td><td>352 B</td><td>1.00</td>
-</tr><tr><td>HandWrittenSearchAll</td><td>5</td><td>772.74 ns</td><td>9.194 ns</td><td>8.150 ns</td><td>1.00</td><td>0.0155</td><td>352 B</td><td>1.00</td>
-</tr><tr><td>GetStringKeySearchAll</td><td>20</td><td>3,590.10 ns</td><td>43.921 ns</td><td>36.676 ns</td><td>1.03</td><td>0.0716</td><td>1672 B</td><td>1.00</td>
-</tr><tr><td>HandWrittenSearchAll</td><td>20</td><td>3,493.74 ns</td><td>37.568 ns</td><td>31.371 ns</td><td>1.00</td><td>0.0727</td><td>1672 B</td><td>1.00</td>
+</thead><tbody><tr><td>GetStringKeySearchAll</td><td>1</td><td>55.64 ns</td><td>0.274 ns</td><td>0.229 ns</td><td>1.21</td><td>-</td><td>NA</td>
+</tr><tr><td>HandWrittenSearchAll</td><td>1</td><td>45.82 ns</td><td>0.235 ns</td><td>0.196 ns</td><td>1.00</td><td>-</td><td>NA</td>
+</tr><tr><td>GetStringKeySearchAll</td><td>5</td><td>716.37 ns</td><td>5.268 ns</td><td>4.399 ns</td><td>1.06</td><td>352 B</td><td>1.00</td>
+</tr><tr><td>HandWrittenSearchAll</td><td>5</td><td>678.44 ns</td><td>1.382 ns</td><td>1.154 ns</td><td>1.00</td><td>352 B</td><td>1.00</td>
+</tr><tr><td>GetStringKeySearchAll</td><td>20</td><td>3,203.45 ns</td><td>37.528 ns</td><td>31.337 ns</td><td>1.05</td><td>1672 B</td><td>1.00</td>
+</tr><tr><td>HandWrittenSearchAll</td><td>20</td><td>3,042.34 ns</td><td>9.376 ns</td><td>7.829 ns</td><td>1.00</td><td>1672 B</td><td>1.00</td>
 </tr></tbody></table>
 </body>
 </html>

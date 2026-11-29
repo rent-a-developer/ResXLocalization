@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>RentADeveloper.ResXLocalization.WPF.Benchmarks.WpfFormsBenchmarks-20261026-183203</title>
+<title>RentADeveloper.ResXLocalization.WPF.Benchmarks.WpfFormsBenchmarks-20261129-164721</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,10 +13,10 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33650/24H2/2024Update/HudsonValley) (Hyper-V)
-AMD EPYC 7763 2.44GHz, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host] : .NET 10.0.14 (10.0.14, 10.0.1426.52326), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+INTEL XEON PLATINUM 8573C 2.30GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host] : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
 </code></pre>
 <pre><code>Toolchain=InProcessEmitToolchain  InvocationCount=1  IterationCount=15  
 IterationTime=100ms  UnrollFactor=1  WarmupCount=300  
@@ -25,10 +25,10 @@ IterationTime=100ms  UnrollFactor=1  WarmupCount=300
 <table>
 <thead><tr><th>Method         </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>Localize</td><td>5.704 ms</td><td>0.9023 ms</td><td>0.8440 ms</td><td>2.25</td><td>0.32</td><td>932.62 KB</td><td>2.51</td>
-</tr><tr><td>LocalizeEnum</td><td>3.586 ms</td><td>0.1807 ms</td><td>0.1410 ms</td><td>1.42</td><td>0.06</td><td>933.09 KB</td><td>2.51</td>
-</tr><tr><td>LocalizeWithArguments</td><td>5.563 ms</td><td>0.2112 ms</td><td>0.1649 ms</td><td>2.20</td><td>0.07</td><td>1604.48 KB</td><td>4.31</td>
-</tr><tr><td>Static</td><td>2.533 ms</td><td>0.0344 ms</td><td>0.0305 ms</td><td>1.00</td><td>0.02</td><td>372.12 KB</td><td>1.00</td>
+</thead><tbody><tr><td>Localize</td><td>2.485 ms</td><td>0.7255 ms</td><td>0.6786 ms</td><td>1.66</td><td>0.44</td><td>936.52 KB</td><td>2.49</td>
+</tr><tr><td>LocalizeEnum</td><td>2.158 ms</td><td>0.1379 ms</td><td>0.1152 ms</td><td>1.44</td><td>0.08</td><td>937.02 KB</td><td>2.49</td>
+</tr><tr><td>LocalizeWithArguments</td><td>3.546 ms</td><td>0.0622 ms</td><td>0.0551 ms</td><td>2.37</td><td>0.06</td><td>1608.35 KB</td><td>4.28</td>
+</tr><tr><td>Static</td><td>1.497 ms</td><td>0.0354 ms</td><td>0.0331 ms</td><td>1.00</td><td>0.03</td><td>376.02 KB</td><td>1.00</td>
 </tr></tbody></table>
 </body>
 </html>

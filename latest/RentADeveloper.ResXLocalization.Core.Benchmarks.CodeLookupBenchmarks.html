@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>RentADeveloper.ResXLocalization.Core.Benchmarks.CodeLookupBenchmarks-20261026-183203</title>
+<title>RentADeveloper.ResXLocalization.Core.Benchmarks.CodeLookupBenchmarks-20261129-164751</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,10 +13,10 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33650/24H2/2024Update/HudsonValley) (Hyper-V)
-AMD EPYC 7763 2.44GHz, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host] : .NET 10.0.14 (10.0.14, 10.0.1426.52326), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+INTEL XEON PLATINUM 8573C 2.30GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host] : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
 </code></pre>
 <pre><code>Toolchain=InProcessEmitToolchain  IterationCount=15  IterationTime=100ms  
 WarmupCount=3  
@@ -25,11 +25,11 @@ WarmupCount=3
 <table>
 <thead><tr><th>Method         </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>GetEnum</td><td>114.93 ns</td><td>0.496 ns</td><td>0.440 ns</td><td>2.61</td><td>0.08</td><td>0.0049</td><td>96 B</td><td>NA</td>
-</tr><tr><td>GetStringKeyScoped</td><td>54.01 ns</td><td>0.287 ns</td><td>0.255 ns</td><td>1.22</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>GetStringKeySearchAll</td><td>55.42 ns</td><td>0.192 ns</td><td>0.160 ns</td><td>1.26</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>GetTypedKey</td><td>54.54 ns</td><td>0.167 ns</td><td>0.139 ns</td><td>1.24</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>ResXDesignerProperty</td><td>44.14 ns</td><td>1.651 ns</td><td>1.464 ns</td><td>1.00</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</thead><tbody><tr><td>GetEnum</td><td>94.12 ns</td><td>1.148 ns</td><td>1.017 ns</td><td>1.98</td><td>0.02</td><td>0.0010</td><td>96 B</td><td>NA</td>
+</tr><tr><td>GetStringKeyScoped</td><td>54.63 ns</td><td>0.312 ns</td><td>0.261 ns</td><td>1.15</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>GetStringKeySearchAll</td><td>55.72 ns</td><td>0.168 ns</td><td>0.140 ns</td><td>1.17</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>GetTypedKey</td><td>54.75 ns</td><td>0.248 ns</td><td>0.220 ns</td><td>1.15</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>ResXDesignerProperty</td><td>47.49 ns</td><td>0.336 ns</td><td>0.281 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
 </tr></tbody></table>
 </body>
 </html>

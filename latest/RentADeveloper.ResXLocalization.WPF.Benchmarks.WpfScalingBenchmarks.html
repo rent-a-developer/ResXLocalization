@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>RentADeveloper.ResXLocalization.WPF.Benchmarks.WpfScalingBenchmarks-20261026-183234</title>
+<title>RentADeveloper.ResXLocalization.WPF.Benchmarks.WpfScalingBenchmarks-20261129-164747</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,26 +13,26 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33650/24H2/2024Update/HudsonValley) (Hyper-V)
-AMD EPYC 7763 2.44GHz, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host] : .NET 10.0.14 (10.0.14, 10.0.1426.52326), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+INTEL XEON PLATINUM 8573C 2.30GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host] : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
 </code></pre>
 <pre><code>Toolchain=InProcessEmitToolchain  InvocationCount=1  IterationCount=5  
 IterationTime=100ms  UnrollFactor=1  WarmupCount=3  
 </code></pre>
 
 <table>
-<thead><tr><th>Method           </th><th>Categories</th><th>ElementCount</th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
+<thead><tr><th>Method           </th><th>Categories</th><th>ElementCount</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>OpenLocalize</td><td>Open</td><td>100</td><td>3,216.7 &mu;s</td><td>1,086.47 &mu;s</td><td>282.15 &mu;s</td><td>1.03</td><td>0.10</td><td>-</td><td>-</td><td>938.96 KB</td><td>2.51</td>
-</tr><tr><td>OpenStatic</td><td>Open</td><td>100</td><td>3,139.3 &mu;s</td><td>1,215.99 &mu;s</td><td>188.18 &mu;s</td><td>1.00</td><td>0.07</td><td>-</td><td>-</td><td>374.35 KB</td><td>1.00</td>
-</tr><tr><td>OpenLocalize</td><td>Open</td><td>10000</td><td>426,991.2 &mu;s</td><td>56,648.08 &mu;s</td><td>14,711.33 &mu;s</td><td>2.76</td><td>0.17</td><td>5000.0000</td><td>4000.0000</td><td>92466.21 KB</td><td>2.71</td>
-</tr><tr><td>OpenStatic</td><td>Open</td><td>10000</td><td>155,085.3 &mu;s</td><td>35,833.45 &mu;s</td><td>9,305.83 &mu;s</td><td>1.00</td><td>0.08</td><td>2000.0000</td><td>1000.0000</td><td>34071.14 KB</td><td>1.00</td>
-</tr><tr><td>SwitchLocalize</td><td>Switch</td><td>100</td><td>282.5 &mu;s</td><td>50.26 &mu;s</td><td>13.05 &mu;s</td><td>1.63</td><td>0.16</td><td>-</td><td>-</td><td>60.37 KB</td><td>5.25</td>
-</tr><tr><td>SwitchTranslationSource</td><td>Switch</td><td>100</td><td>174.4 &mu;s</td><td>109.79 &mu;s</td><td>16.99 &mu;s</td><td>1.01</td><td>0.13</td><td>-</td><td>-</td><td>11.51 KB</td><td>1.00</td>
-</tr><tr><td>SwitchLocalize</td><td>Switch</td><td>10000</td><td>17,205.0 &mu;s</td><td>2,716.64 &mu;s</td><td>420.40 &mu;s</td><td>1.28</td><td>0.03</td><td>-</td><td>-</td><td>5242.59 KB</td><td>11.02</td>
-</tr><tr><td>SwitchTranslationSource</td><td>Switch</td><td>10000</td><td>13,485.4 &mu;s</td><td>1,278.03 &mu;s</td><td>197.78 &mu;s</td><td>1.00</td><td>0.02</td><td>-</td><td>-</td><td>475.73 KB</td><td>1.00</td>
+</thead><tbody><tr><td>OpenLocalize</td><td>Open</td><td>100</td><td>1,881.0 &mu;s</td><td>913.05 &mu;s</td><td>237.12 &mu;s</td><td>1.02</td><td>0.12</td><td>-</td><td>942.87 KB</td><td>2.49</td>
+</tr><tr><td>OpenStatic</td><td>Open</td><td>100</td><td>1,838.8 &mu;s</td><td>416.81 &mu;s</td><td>64.50 &mu;s</td><td>1.00</td><td>0.05</td><td>-</td><td>378.2 KB</td><td>1.00</td>
+</tr><tr><td>OpenLocalize</td><td>Open</td><td>10000</td><td>198,732.6 &mu;s</td><td>8,470.68 &mu;s</td><td>1,310.85 &mu;s</td><td>3.25</td><td>0.04</td><td>1000.0000</td><td>93154.66 KB</td><td>2.71</td>
+</tr><tr><td>OpenStatic</td><td>Open</td><td>10000</td><td>61,072.8 &mu;s</td><td>5,507.09 &mu;s</td><td>852.23 &mu;s</td><td>1.00</td><td>0.02</td><td>-</td><td>34434.1 KB</td><td>1.00</td>
+</tr><tr><td>SwitchLocalize</td><td>Switch</td><td>100</td><td>499.7 &mu;s</td><td>75.39 &mu;s</td><td>19.58 &mu;s</td><td>3.38</td><td>0.30</td><td>-</td><td>60.34 KB</td><td>5.21</td>
+</tr><tr><td>SwitchTranslationSource</td><td>Switch</td><td>100</td><td>148.9 &mu;s</td><td>47.99 &mu;s</td><td>12.46 &mu;s</td><td>1.01</td><td>0.11</td><td>-</td><td>11.57 KB</td><td>1.00</td>
+</tr><tr><td>SwitchLocalize</td><td>Switch</td><td>10000</td><td>8,805.0 &mu;s</td><td>547.42 &mu;s</td><td>142.16 &mu;s</td><td>1.16</td><td>0.03</td><td>-</td><td>5242.59 KB</td><td>11.02</td>
+</tr><tr><td>SwitchTranslationSource</td><td>Switch</td><td>10000</td><td>7,625.7 &mu;s</td><td>1,300.98 &mu;s</td><td>201.33 &mu;s</td><td>1.00</td><td>0.03</td><td>-</td><td>475.7 KB</td><td>1.00</td>
 </tr></tbody></table>
 </body>
 </html>
