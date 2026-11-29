@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
 ### Added
 
 - A BenchmarkDotNet suite under `benchmarks/` that measures code lookups, ICU MessageFormat and the Avalonia
@@ -21,12 +23,18 @@ this project adheres to [Semantic Versioning](https://semver.org/).
   See [.NET Framework and .NET Standard](https://rent-a-developer.github.io/ResXLocalization/guides/net-framework.html).
 - The generated keys classes compile under C# 7.3, the default of .NET Framework projects. Their syntax
   changes for every project - a braced namespace block instead of a file-scoped namespace, and explicitly
-  typed `new` expressions - and no longer contains `#nullable enable`, so its `ResourceManager` property is
-  nullable-oblivious, which produces no nullable warning. Their members, names and values are unchanged;
+  typed `new` expressions - and they no longer contain `#nullable enable`, so their `ResourceManager` property
+  is nullable-oblivious, which produces no nullable warning. Their members, names and values are unchanged;
   projects that check generated files into source control see a diff.
 - Only `PackageReference` consumption is supported: a `packages.config` project ignores the packages'
   `buildTransitive` folder and gets no `.resx` wiring and no generated keys. The source generator needs
   Visual Studio 2022 17.8 (Roslyn 4.8) or the .NET 8 SDK or later, on .NET Framework too.
+
+### Changed
+
+- `ILocalizer.Get(ResourceKey)` with an uninitialized key, such as `default(ResourceKey)`, still throws
+  `ArgumentNullException`, now with `ParamName` `key` and a message saying the key has no resource manager,
+  instead of `ParamName` `key.Manager`.
 
 ## [2.0.0] - 2026-10-20
 
@@ -183,7 +191,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
   - Available-culture discovery for language pickers: `GetAvailableCultures()`.
   - Native AOT / trimming support for the Avalonia package and the shared engine.
 
-[unreleased]: https://github.com/rent-a-developer/ResXLocalization/compare/v2.0.0...HEAD
+[unreleased]: https://github.com/rent-a-developer/ResXLocalization/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/rent-a-developer/ResXLocalization/releases/tag/v2.1.0
 [2.0.0]: https://github.com/rent-a-developer/ResXLocalization/releases/tag/v2.0.0
 [1.1.0]: https://github.com/rent-a-developer/ResXLocalization/releases/tag/v1.1.0
 [1.0.0]: https://github.com/rent-a-developer/ResXLocalization/releases/tag/v1.0.0
